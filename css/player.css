@@ -1,0 +1,388 @@
+:root {
+  /* ── Primary Brand Colors ── */
+  --achyls-red: #e30a17;
+  --achyls-red-hover: #ff1a2e;
+  --achyls-red-dark: #b00812;
+  --achyls-white: #ffffff;
+  --achyls-cream: #f5f0eb;
+
+  /* ── Dark theme surface colors ── */
+  --achyls-bg: #0d0d0d;
+  --achyls-surface: #1a1a1a;
+  --achyls-surface-hover: #252525;
+  --achyls-border: #333333;
+  --achyls-text: #e0e0e0;
+  --achyls-text-muted: #888888;
+
+  /* ── Marker colors ── */
+  --achyls-marker-opening: #3b82f6;
+  --achyls-marker-ending: #f59e0b;
+}
+
+/* ── CSS Custom Properties Override ── */
+.achyls-player-container {
+  /* Main accent */
+  --plyr-color-main: var(--achyls-red);
+
+  /* Video background */
+  --plyr-video-background: var(--achyls-bg);
+
+  /* Control bar */
+  --plyr-video-controls-background: linear-gradient(
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  --plyr-video-control-color: var(--achyls-text);
+  --plyr-video-control-color-hover: var(--achyls-white);
+  --plyr-video-control-background-hover: var(--achyls-red);
+
+  /* Progress bar */
+  --plyr-range-fill-background: var(--achyls-red);
+  --plyr-video-progress-buffered-background: rgba(255, 255, 255, 0.2);
+  --plyr-video-range-track-background: rgba(255, 255, 255, 0.15);
+
+  /* Menu / Settings */
+  --plyr-menu-background: rgba(26, 26, 26, 0.95);
+  --plyr-menu-color: var(--achyls-text);
+  --plyr-menu-border-color: var(--achyls-border);
+  --plyr-menu-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --plyr-menu-radius: 8px;
+  --plyr-menu-item-arrow-color: var(--achyls-text-muted);
+
+  /* Badges */
+  --plyr-badge-background: var(--achyls-red);
+  --plyr-badge-text-color: var(--achyls-white);
+
+  /* Tooltips */
+  --plyr-tooltip-background: rgba(26, 26, 26, 0.95);
+  --plyr-tooltip-color: var(--achyls-text);
+
+  /* Captions */
+  --plyr-captions-background: rgba(0, 0, 0, 0.75);
+  --plyr-captions-text-color: var(--achyls-white);
+
+  /* Typography */
+  --plyr-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --plyr-font-size-base: 15px;
+  --plyr-font-size-time: 13px;
+  --plyr-font-size-menu: 13px;
+
+  /* Controls */
+  --plyr-control-spacing: 10px;
+  --plyr-control-radius: 6px;
+
+  /* Progress */
+  --plyr-range-thumb-height: 13px;
+  --plyr-range-thumb-background: var(--achyls-red);
+  --plyr-range-thumb-shadow: 0 1px 3px rgba(227, 10, 23, 0.4);
+  --plyr-range-track-height: 5px;
+}
+
+/* ── Player Container ── */
+.achyls-player-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--achyls-bg);
+  overflow: hidden;
+}
+
+/* When embedded as iframe, fill the viewport */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+/* ── Episode Info Overlay ── */
+.achyls-episode-info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  border-left: 3px solid var(--achyls-red);
+  padding: 10px 16px;
+  border-radius: 0 8px 8px 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.achyls-episode-info.hidden {
+  opacity: 0;
+}
+
+.achyls-episode-info .series-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--achyls-red);
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.achyls-episode-info .episode-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--achyls-white);
+  margin: 2px 0 0;
+}
+
+.achyls-episode-info .translator-credit {
+  font-size: 11px;
+  color: var(--achyls-text-muted);
+  margin: 4px 0 0;
+}
+
+/* ── Marker Styles ── */
+.achyls-player-container .plyr__progress__marker {
+  width: 3px;
+  border-radius: 2px;
+}
+
+.achyls-player-container .plyr__progress__marker[data-type="opening_start"],
+.achyls-player-container .plyr__progress__marker[data-type="opening_end"] {
+  background-color: var(--achyls-marker-opening) !important;
+}
+
+.achyls-player-container .plyr__progress__marker[data-type="ending_start"],
+.achyls-player-container .plyr__progress__marker[data-type="ending_end"] {
+  background-color: var(--achyls-marker-ending) !important;
+}
+
+/* ── Quality Badges ── */
+.achyls-player .plyr__menu__container [data-value]::after {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+
+.achyls-player .plyr__menu__container [data-value="1080p"]::after {
+  content: "Yüksek";
+  background: var(--achyls-red);
+  color: white;
+}
+
+.achyls-player .plyr__menu__container [data-value="720p"]::after {
+  content: "Orta";
+  background: #666;
+  color: white;
+}
+
+.achyls-player .plyr__menu__container [data-value="480p"]::after {
+  content: "Düşük";
+  background: #444;
+  color: white;
+}
+
+/* ── Subtitle Style Panel (matches Plyr settings menu) ── */
+.achyls-subtitle-panel {
+  position: absolute;
+  right: 12px;
+  bottom: 56px;
+  z-index: 20;
+  background: var(--plyr-menu-background);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--plyr-menu-border-color);
+  border-radius: var(--plyr-menu-radius);
+  padding: 16px;
+  width: 260px;
+  color: var(--plyr-menu-color);
+  font-size: var(--plyr-font-size-menu);
+  box-shadow: var(--plyr-menu-shadow);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  line-height: 1.5;
+}
+
+.achyls-subtitle-panel.hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.achyls-subtitle-panel h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--achyls-red);
+  border-bottom: 1px solid var(--plyr-menu-border-color);
+  padding-bottom: 8px;
+}
+
+.achyls-subtitle-panel .style-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 4px 0;
+}
+
+.achyls-subtitle-panel .style-row label {
+  font-size: 13px;
+  color: var(--plyr-menu-color);
+  flex-shrink: 0;
+}
+
+.achyls-subtitle-panel select,
+.achyls-subtitle-panel input[type="range"] {
+  background: var(--achyls-surface);
+  border: 1px solid var(--achyls-border);
+  border-radius: 4px;
+  color: var(--achyls-text);
+  padding: 4px 8px;
+  font-size: 12px;
+  max-width: 120px;
+}
+
+.achyls-subtitle-panel input[type="color"] {
+  width: 32px;
+  height: 24px;
+  border: 1px solid var(--achyls-border);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+}
+
+/* Snap slider rows (shared by bg opacity & bottom offset) */
+.achyls-subtitle-panel .snap-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.achyls-subtitle-panel .snap-slider-row input[type="range"] {
+  width: 100px;
+  max-width: 100px;
+  padding: 0;
+  accent-color: var(--achyls-red);
+}
+
+.achyls-subtitle-panel .snap-slider-value {
+  min-width: 36px;
+  font-size: 12px;
+  color: var(--achyls-text-muted);
+  text-align: right;
+}
+
+.achyls-subtitle-panel .preset-colors {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.achyls-subtitle-panel .preset-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.achyls-subtitle-panel .preset-color:hover,
+.achyls-subtitle-panel .preset-color.active {
+  border-color: var(--achyls-red);
+}
+
+.achyls-subtitle-panel .style-reset {
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid var(--achyls-border);
+  border-radius: var(--plyr-control-radius);
+  color: var(--achyls-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.achyls-subtitle-panel .style-reset:hover {
+  background: var(--achyls-surface-hover);
+  color: var(--achyls-text);
+  border-color: var(--achyls-red);
+}
+
+/* ── Iframe-specific: fill viewport, no page chrome ── */
+.achyls-player-container .plyr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .achyls-subtitle-panel {
+    width: calc(100% - 24px);
+    right: 12px;
+    bottom: 64px;
+  }
+
+  .achyls-episode-info {
+    top: 8px;
+    left: 8px;
+    padding: 6px 12px;
+  }
+
+  .achyls-episode-info .series-title {
+    font-size: 12px;
+  }
+
+  .achyls-episode-info .episode-title {
+    font-size: 14px;
+  }
+}
+
+/* ── Smooth transitions for caption changes ── */
+.achyls-player ::cue {
+  transition: font-size 0.2s ease, color 0.2s ease;
+}
+
+/* ── Skip Button (Açılışı Atla / Kapanışı Atla) ── */
+.achyls-skip-button {
+  position: absolute;
+  bottom: 100px;
+  right: 32px;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--achyls-red);
+  border-radius: 6px;
+  color: var(--achyls-white);
+  font-family: var(--plyr-font-family);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.achyls-skip-button:hover {
+  background: var(--achyls-red);
+  border-color: var(--achyls-red);
+}
+
+.achyls-skip-button.hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+/* ── Loading spinner color ── */
+.achyls-player .plyr__progress--loading::after {
+  background-color: var(--achyls-red) !important;
+}
+
+/* ── Focus visible ── */
+.achyls-player .plyr__control:focus-visible,
+.achyls-player .plyr__control--overlaid:focus-visible {
+  outline: 2px solid var(--achyls-red);
+  outline-offset: 2px;
+}

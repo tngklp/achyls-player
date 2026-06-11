@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Achyls Player</title>
+
+	<!-- Player CSS -->
+	<link rel="stylesheet" href="https://cdn.plyr.io/3.8.4/plyr.css">
+
+	<!-- Achyls Theme -->
+	<link rel="stylesheet" href="css/player.css">
+
+	<style>
+		/* ── Iframe embed: fill viewport completely ── */
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		html,
+		body {
+			width: 100%;
+			height: 100%;
+			background: #000;
+			overflow: hidden;
+		}
+
+		.achyls-player-container {
+			width: 100%;
+			height: 100%;
+		}
+
+		.achyls-player-container .plyr {
+			width: 100%;
+			height: 100%;
+		}
+
+		/* ── Error state ── */
+		.player-error {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+			color: #888;
+			font-family: 'Segoe UI', system-ui, sans-serif;
+			text-align: center;
+			padding: 40px;
+		}
+	</style>
+
+
+</head>
+
+<body>
+
+	<div class="achyls-player-container">
+		<video id="achyls-video" class="achyls-player" playsinline controls crossorigin="anonymous"
+			data-poster=""></video>
+	</div>
+
+	<!-- ── Dependencies ── -->
+	<script src="https://cdn.plyr.io/3.8.4/plyr.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+
+	<!-- ── Achyls Player Modules ── -->
+	<!-- Dev: individual files for debugging -->
+	<script src="js/i18n-tr.js"></script>
+	<script src="js/subtitle-styles.js"></script>
+	<script src="js/episode-loader.js"></script>
+	<script src="js/player.js"></script>
+
+	<!-- ── Initialize ── -->
+	<script>
+		(function () {
+			/**
+			 * Resolve the episode JSON URL from query parameters.
+			 */
+			function resolveEpisodeUrl() {
+				const params = new URLSearchParams(window.location.search);
+
+				// Direct JSON URL (relative or absolute)
+				const jsonUrl = params.get('json');
+				if (jsonUrl) return jsonUrl;
+
+				// Content-path based ID → construct path under /content/
+				const id = params.get('id');
+				if (id) {
+					const segments = id.split('/');
+					const slug = segments[0];
+					const season = segments[1] || '';
+					const episode = segments[2] || '';
+					const fileName = slug + '--' + season + '-' + episode;
+					const dirPath = segments.map(s => encodeURIComponent(s)).join('/');
+					return '/content/' + dirPath + '/' + encodeURIComponent(fileName) + '.json';
+				}
+
+				return null;
+			}
+
+			function showError() {
+				const container = document.querySelector('.achyls-player-container');
+				container.innerHTML = `
+					<div class="player-error">
+					</div>
+				`;
+			}
+
+			document.addEventListener('DOMContentLoaded', () => {
+				const jsonUrl = resolveEpisodeUrl();
+
+				if (!jsonUrl) {
+					showError();
+					return;
+				}
+
+				console.log('Achyls Player: loading episode from', jsonUrl);
+
+				const player = initAchylsPlayer({ jsonUrl: jsonUrl });
+
+				// Global reference for debugging
+				window.achylsPlayer = player;
+			});
+		})();
+	</script>
+
+</body>
+
+</html>
